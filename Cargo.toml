@@ -1,0 +1,19 @@
+[package]
+name = "win-settings"
+version = "0.1.0"
+edition = "2021"
+description = "Control Windows settings from the command line"
+repository = "https://github.com/seffsoftware/wincfg"
+license = "MIT"
+
+[[bin]]
+name = "win-settings"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+inquire = "0.7"
+anyhow = "1"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"
