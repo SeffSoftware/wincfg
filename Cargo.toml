@@ -3,7 +3,7 @@ name = "win-settings"
 version = "0.1.0"
 edition = "2021"
 description = "Control Windows settings from the command line"
-repository = "https://github.com/seffsoftware/wincfg"
+repository = "https://github.com/SeffSoftware/wincfg"
 license = "MIT"
 
 [[bin]]
@@ -17,3 +17,10 @@ anyhow = "1"
 
 [target.'cfg(windows)'.dependencies]
 winreg = "0.52"
+
+# Metadata for `cargo binstall win-settings` — resolves the pre-built binary
+# from GitHub Releases instead of compiling from source.
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/win-settings-v{ version }-x86_64-pc-windows-msvc.exe"
+bin-dir = "win-settings{ binary-ext }"
+pkg-fmt = "bin"
