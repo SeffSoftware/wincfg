@@ -102,11 +102,11 @@ fn main() -> Result<()> {
             DisplayCommands::Scaling { command } => match command {
                 ScalingCommands::Get => {
                     let pct = settings::display::get_scaling_percent()?;
-                    println!("Display scaling: {}%", pct);
+                    println!("Display scaling: {pct}%");
                 }
                 ScalingCommands::Set { value } => {
                     settings::display::set_scaling_percent(value)?;
-                    println!("Display scaling set to {}% — sign out to apply.", value);
+                    println!("Display scaling set to {value}% — sign out to apply.");
                 }
             },
         },
@@ -115,7 +115,7 @@ fn main() -> Result<()> {
                 let plans = settings::power::list_plans()?;
                 for plan in &plans {
                     let marker = if plan.active { " [active]" } else { "" };
-                    println!("{}{}", plan.name, marker);
+                    println!("{}{marker}", plan.name);
                     println!("  GUID: {}", plan.guid);
                 }
             }
@@ -125,14 +125,14 @@ fn main() -> Result<()> {
             }
             PowerCommands::Set { plan } => {
                 settings::power::set_active_plan(&plan)?;
-                println!("Activated: {}", plan);
+                println!("Activated: {plan}");
             }
         },
         Some(Commands::Network { command }) => match command {
             NetworkCommands::Wifi { command } => match command {
                 WifiCommands::Status => {
                     let status = settings::network::get_wifi_status()?;
-                    println!("{}", status);
+                    println!("{status}");
                 }
                 WifiCommands::List => {
                     let profiles = settings::network::list_wifi_profiles()?;
@@ -140,13 +140,13 @@ fn main() -> Result<()> {
                         println!("No saved Wi-Fi profiles.");
                     } else {
                         for p in profiles {
-                            println!("  {}", p);
+                            println!("  {p}");
                         }
                     }
                 }
                 WifiCommands::Connect { ssid } => {
                     settings::network::connect_wifi(&ssid)?;
-                    println!("Connected to: {}", ssid);
+                    println!("Connected to: {ssid}");
                 }
                 WifiCommands::Disconnect => {
                     settings::network::disconnect_wifi()?;

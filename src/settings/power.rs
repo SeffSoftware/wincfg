@@ -38,7 +38,7 @@ pub fn set_active_plan(guid_or_name: &str) -> Result<()> {
             .into_iter()
             .find(|p| p.name.eq_ignore_ascii_case(guid_or_name))
             .map(|p| p.guid)
-            .ok_or_else(|| anyhow::anyhow!("No power plan named \"{}\"", guid_or_name))?
+            .ok_or_else(|| anyhow::anyhow!("No power plan named \"{guid_or_name}\""))?
     };
 
     let out = Command::new("powercfg")
