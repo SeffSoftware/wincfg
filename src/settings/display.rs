@@ -3,6 +3,7 @@ use anyhow::Result;
 #[cfg(windows)]
 use crate::registry;
 
+#[cfg(windows)]
 const DPI_SUBKEY: &str = r"Control Panel\Desktop";
 
 /// Valid scaling percentages and their DPI equivalents (96 DPI = 100 %).
@@ -24,10 +25,9 @@ pub fn get_scaling_percent() -> Result<u32> {
 
 pub fn set_scaling_percent(percent: u32) -> Result<()> {
     if !VALID_SCALING.contains(&percent) {
-        let valid: Vec<String> = VALID_SCALING.iter().map(|v| format!("{}%", v)).collect();
+        let valid: Vec<String> = VALID_SCALING.iter().map(|v| format!("{v}%")).collect();
         anyhow::bail!(
-            "Invalid scaling {}%. Valid values: {}",
-            percent,
+            "Invalid scaling {percent}%. Valid values: {}",
             valid.join(", ")
         );
     }
@@ -39,7 +39,7 @@ pub fn get_dpi() -> Result<u32> {
     {
         registry::hkcu_read_dword(DPI_SUBKEY, "LogPixels")
             .or_else(|_| registry::hkcu_read_dword(DPI_SUBKEY, "AppliedDPI"))
-            .map_err(|e| anyhow::anyhow!("Could not read DPI from registry: {}", e))
+            .map_err(|e| anyhow::anyhow!("Could not read DPI from registry: {e}"))
     }
     #[cfg(not(windows))]
     {

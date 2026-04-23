@@ -21,10 +21,10 @@ impl fmt::Display for WifiStatus {
         }
         writeln!(f, "State     : {}", self.state)?;
         if let Some(ssid) = &self.ssid {
-            writeln!(f, "SSID      : {}", ssid)?;
+            writeln!(f, "SSID      : {ssid}")?;
         }
         if let Some(signal) = &self.signal {
-            write!(f, "Signal    : {}", signal)?;
+            write!(f, "Signal    : {signal}")?;
         }
         Ok(())
     }
@@ -50,7 +50,7 @@ pub fn list_wifi_profiles() -> Result<Vec<String>> {
 
 pub fn connect_wifi(ssid: &str) -> Result<()> {
     let out = Command::new("netsh")
-        .args(["wlan", "connect", &format!("name={}", ssid)])
+        .args(["wlan", "connect", &format!("name={ssid}")])
         .output()
         .context("Failed to run netsh")?;
     if !out.status.success() {
@@ -81,7 +81,7 @@ pub fn parse_wifi_status(output: &str) -> WifiStatus {
     for line in output.lines() {
         let line = line.trim();
         // Field lines look like: "Name                   : Wi-Fi"
-        // We split on the first colon to get the value.
+        // We split on the first " : " to separate field name from value.
         let Some(colon) = line.find(" : ") else {
             continue;
         };
@@ -115,7 +115,11 @@ pub fn parse_wifi_profiles(output: &str) -> Vec<String> {
             }
             let colon = line.find(':')?;
             let name = line[colon + 1..].trim().to_string();
-            if name.is_empty() { None } else { Some(name) }
+            if name.is_empty() {
+                None
+            } else {
+                Some(name)
+            }
         })
         .collect()
 }
@@ -206,6 +210,6 @@ User profiles
     #[test]
     fn display_shows_no_interface_when_empty() {
         let s = WifiStatus::default();
-        assert_eq!(format!("{}", s), "No Wi-Fi interface found.");
+        assert_eq!(format!("{s}"), "No Wi-Fi interface found.");
     }
 }
